@@ -1,38 +1,76 @@
-![Angular](https://camo.githubusercontent.com/c67017443d1e101589785d89783b52ce316da58f202d285969dc996645229c2e/68747470733a2f2f6a65726f75772e6e6c2f77702d636f6e74656e742f75706c6f6164732f323031372f30352f6e6766626d642e706e67)
+# Angular 10 Component Lab
 
-# About 
+A historical Angular 10 teaching project for experimenting with generated
+components, templates, UIkit styling, and component tests. The current `main`
+branch contains home, list, login, about, help, and navbar components populated
+with static demonstration content.
 
-In this tutorial, I will show you how to build an Angular 10 CRUD Application to consume Web APIs, display, modify & search data. You may chec different branches for more information :
+## What this branch does
 
-| Branch | Description |
-| --- | --- |
-| main | Angular 10 files genrated using the Angular 10 CLI |
-| angular-firebase | Angular 10 App with Firebase Realtime Database |
+- Renders an Angular single-page shell with a navbar and router outlet
+- Includes static cards for electronics and development-board examples
+- Loads UIkit assets from jsDelivr in `src/index.html`
+- Includes generated Jasmine/Karma specs for the components
 
-# Start the Lab in your machine (Using VS Code)
+The router's route table is empty, and there is no HTTP service, CRUD API,
+database, authentication implementation, or active Firebase configuration on
+`main`. Earlier README claims about a complete CRUD application therefore do
+not describe the checked-in code.
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 10.2.0.
+The historical `angular-firebase` branch contains separate experiments and is
+not part of the setup documented here.
 
-## Development server
+## Local setup
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The app will automatically reload if you change any of the source files.
+This project pins Angular CLI 10.2, Angular 10.2.3, TypeScript 4.0, Node type
+definitions 12.x, TSLint, Protractor, and other retired tooling. Use an isolated
+Node 12 environment for reproduction; do not install it globally or treat it as
+a supported stack.
 
-## Code scaffolding
+```bash
+git clone https://github.com/khlaifiabilel/angular-10-demo.git
+cd angular-10-demo
+npm ci
+npm start
+```
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+Open <http://localhost:4200/>. The page requires network access for the UIkit
+CDN and several externally hosted demonstration images.
 
-## Build
+## Checks
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory. Use the `--prod` flag for a production build.
+With the historical Node environment and lockfile dependencies installed:
 
-## Running unit tests
+```bash
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+npm run lint
+```
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+Karma tests need a compatible Chrome/Chromium installation. Protractor and
+TSLint are end-of-life; the presence of scripts does not imply current support.
 
-## Running end-to-end tests
+## Configuration and secrets
 
-Run `ng e2e` to execute the end-to-end tests via [Protractor](http://www.protractortest.org/).
+The `src/environments/` files contain only Angular's default `production` flag.
+No Firebase project identifiers, API keys, passwords, or backend endpoints are
+configured on `main`. The login form is presentation only and does not submit
+credentials. Firebase command-line packages are declared but not wired into the
+application on this branch.
 
-## Further help
+## Provenance and status
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+The repository was initialized by `kalifiabillal` on 2020-11-08 using Angular
+CLI-generated structure, then developed through the `angular-firebase` branch
+and merged into `main`. Generated Angular files retain their framework origin;
+the static tutorial content and components are repository-specific additions.
+
+This is an unversioned, obsolete-framework teaching snapshot. It should be
+modernized and its external assets reviewed before deployment. There is no
+hosted application or maintained release artifact.
+
+## License
+
+No license file is present. The absence of a license means no general permission
+to copy, modify, or redistribute the repository's code or content is granted.
+Angular, UIkit, and other dependencies retain their respective licenses.
