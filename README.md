@@ -12,10 +12,11 @@ with static demonstration content.
 - Loads UIkit assets from jsDelivr in `src/index.html`
 - Includes generated Jasmine/Karma specs for the components
 
-The router's route table is empty, and there is no HTTP service, CRUD API,
-database, authentication implementation, or active Firebase configuration on
-`main`. Earlier README claims about a complete CRUD application therefore do
-not describe the checked-in code.
+The router defines six routes: the empty path redirects to `home`, and `home`,
+`list`, `about`, `help`, and `login` render their corresponding components.
+There is no HTTP service, CRUD API, database, authentication implementation, or
+active Firebase configuration on `main`. Earlier README claims about a complete
+CRUD application therefore do not describe the checked-in code.
 
 The historical `angular-firebase` branch contains separate experiments and is
 not part of the setup documented here.
