@@ -72,6 +72,6 @@ hosted application or maintained release artifact.
 
 ## License
 
-No license file is present. The absence of a license means no general permission
-to copy, modify, or redistribute the repository's code or content is granted.
-Angular, UIkit, and other dependencies retain their respective licenses.
+Repository-authored code and documentation are available under the
+[MIT License](LICENSE). Angular CLI-generated files, UIkit, dependencies, and
+externally hosted content retain their respective terms.
